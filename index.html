@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz 2: Short Answers - Plant Reproduction ✍️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Lora', 'Times New Roman', serif; background-color: #f7fef9; color: #333; }
+        h1, h2, .quiz-btn { font-family: 'Kanit', sans-serif; }
+        .quiz-container { max-width: 800px; margin: 2rem auto; padding: 2rem; background: white; border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+        .question-block { margin-bottom: 1.5rem; }
+        .answer-input { width: 100%; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 8px; transition: border-color 0.2s; }
+        .answer-input:focus { border-color: #22C55E; outline: none; }
+        .feedback { margin-top: 0.5rem; font-size: 0.9rem; display: none; }
+        .feedback.correct { color: #16a34a; }
+        .feedback.incorrect { color: #dc2626; }
+        .quiz-btn { background-color: #22C55E; color: white; padding: 0.75rem 1.5rem; border-radius: 9999px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.2); border: none; }
+        .quiz-btn:hover { background-color: #16A34A; transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1 class="text-3xl font-bold text-green-700 text-center">Quiz 2: One or Two Word Answers</h1>
+    <p class="text-center text-gray-600 mb-8">Type your answers in the boxes below.</p>
+
+    <div id="quiz-form">
+        <!-- Questions -->
+        <div class="question-block">
+            <label for="q1" class="font-semibold">1. What is the name for the female reproductive part of a flower (เกสรเพศเมีย)?</label>
+            <input type="text" id="q1" class="answer-input mt-1">
+            <div id="feedback-q1" class="feedback"></div>
+        </div>
+        <div class="question-block">
+            <label for="q2" class="font-semibold">2. The process of a seed starting to grow is called...?</label>
+            <input type="text" id="q2" class="answer-input mt-1">
+            <div id="feedback-q2" class="feedback"></div>
+        </div>
+        <div class="question-block">
+            <label for="q3" class="font-semibold">3. Name one of the three things a seed needs to germinate.</label>
+            <input type="text" id="q3" class="answer-input mt-1">
+            <div id="feedback-q3" class="feedback"></div>
+        </div>
+        <div class="question-block">
+            <label for="q4" class="font-semibold">4. What type of asexual reproduction do strawberries use?</label>
+            <input type="text" id="q4" class="answer-input mt-1">
+            <div id="feedback-q4" class="feedback"></div>
+        </div>
+        <div class="question-block">
+            <label for="q5" class="font-semibold">5. What protects the flower when it is a bud?</label>
+            <input type="text" id="q5" class="answer-input mt-1">
+            <div id="feedback-q5" class="feedback"></div>
+        </div>
+        <div class="question-block">
+            <label for="q6" class="font-semibold">6. The part of the seed that stores food is the cotyledon or the...?</label>
+            <input type="text" id="q6" class="answer-input mt-1">
+            <div id="feedback-q6" class="feedback"></div>
+        </div>
+        <div class="question-block">
+            <label for="q7" class="font-semibold">7. A flower with only stamens is called...?</label>
+            <input type="text" id="q7" class="answer-input mt-1">
+            <div id="feedback-q7" class="feedback"></div>
+        </div>
+         <div class="question-block">
+            <label for="q8" class="font-semibold">8. Joining a scion to a stock is known as what artificial propagation method?</label>
+            <input type="text" id="q8" class="answer-input mt-1">
+            <div id="feedback-q8" class="feedback"></div>
+        </div>
+        <div class="question-block">
+            <label for="q9" class="font-semibold">9. After fertilization, what does the ovule develop into?</label>
+            <input type="text" id="q9" class="answer-input mt-1">
+            <div id="feedback-q9" class="feedback"></div>
+        </div>
+        <div class="question-block">
+            <label for="q10" class="font-semibold">10. Name an animal that helps with pollination.</label>
+            <input type="text" id="q10" class="answer-input mt-1">
+            <div id="feedback-q10" class="feedback"></div>
+        </div>
+
+        <div class="text-center mt-8">
+            <button id="submit-btn" class="quiz-btn">Check Answers</button>
+            <div id="results" class="text-2xl font-bold mt-4"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const submitBtn = document.getElementById('submit-btn');
+    const resultsContainer = document.getElementById('results');
+
+    const correctAnswers = {
+        q1: ["pistil", "carpel"],
+        q2: ["germination"],
+        q3: ["water", "air", "temperature", "warmth"],
+        q4: ["stolon", "runners"],
+        q5: ["sepal"],
+        q6: ["endosperm"],
+        q7: ["imperfect"],
+        q8: ["grafting"],
+        q9: ["seed"],
+        q10: ["bee", "bird", "bat", "insect"]
+    };
+    
+    const explanations = {
+        q1: "The pistil (or carpel) is the female part, consisting of the stigma, style, and ovary.",
+        q2: "Germination is the development of a plant from a seed.",
+        q3: "Seeds need water, air (oxygen), and a suitable temperature to germinate.",
+        q4: "Strawberries send out runners called stolons to reproduce asexually.",
+        q5: "The sepal is the leaf-like structure that encloses and protects the developing bud.",
+        q6: "The endosperm is a tissue rich in nutrients that serves as the food source for the embryo.",
+        q7: "A flower with only one reproductive part (male or female) is called imperfect.",
+        q8: "Grafting is the technique of joining two plants together to grow as one.",
+        q9: "After the egg inside is fertilized, the ovule matures into a seed.",
+        q10: "Bees are the most common pollinators, but other insects, birds, and even bats help."
+    };
+
+    submitBtn.addEventListener('click', () => {
+        let score = 0;
+        const totalQuestions = Object.keys(correctAnswers).length;
+
+        for (let i = 1; i <= totalQuestions; i++) {
+            const questionId = `q${i}`;
+            const inputElement = document.getElementById(questionId);
+            const feedbackElement = document.getElementById(`feedback-${questionId}`);
+            const userAnswer = inputElement.value.trim().toLowerCase();
+            
+            const possibleAnswers = correctAnswers[questionId];
+            let isCorrect = possibleAnswers.includes(userAnswer);
+
+            feedbackElement.style.display = 'block';
+            if (isCorrect) {
+                score++;
+                inputElement.style.borderColor = '#4ade80';
+                feedbackElement.className = 'feedback correct';
+                feedbackElement.innerHTML = `<strong>Correct!</strong> ${explanations[questionId]}`;
+            } else {
+                inputElement.style.borderColor = '#f87171';
+                feedbackElement.className = 'feedback incorrect';
+                feedbackElement.innerHTML = `<strong>Not quite.</strong> The correct answer is <strong>'${possibleAnswers[0]}'</strong>. ${explanations[questionId]}`;
+            }
+        }
+        
+        resultsContainer.textContent = `Your score: ${score} / ${totalQuestions}`;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Results Shown';
+        submitBtn.style.backgroundColor = '#A3A3A3';
+    });
+</script>
+
+</body>
+</html>
